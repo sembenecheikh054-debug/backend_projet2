@@ -3,7 +3,8 @@ const mongoose = require('mongoose');
 const connectDB = async () => {
     try {
         mongoose.set('strictQuery', false);
-        await mongoose.connect("mongodb://localhost:27017/red");
+        // ✅ utilise la variable d'environnement Render
+        await mongoose.connect(process.env.MONGO_URI);
         console.log("Mongo connecté ✅");
     } catch (error) {
         console.error("Erreur MongoDB :", error.message);
